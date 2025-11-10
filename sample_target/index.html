@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Sample BOQ Form</title></head>
+<body>
+  <h2>Sample BOQ Form (for testing)</h2>
+  <form id="boq" action="#" onsubmit="onSubmit(event)">
+    <label>Cluster Code: <input name="cluster_code" /></label><br/>
+    <label>Assigned Vendor Name: <input name="assigned_vendor_name" /></label><br/>
+    <label>Cluster Area: <input name="cluster_area" /></label><br/>
+    <label>Work Order Number: <input name="work_order_number" /></label><br/>
+    <button type="submit">Submit</button>
+  </form>
+  <pre id="out"></pre>
+  <script>
+    function onSubmit(e){
+      e.preventDefault();
+      const f = document.getElementById('boq');
+      const data = {};
+      new FormData(f).forEach((v,k)=>data[k]=v);
+      document.getElementById('out').textContent = 'Submitted:\n' + JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>

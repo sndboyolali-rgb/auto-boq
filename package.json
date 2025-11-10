@@ -1,0 +1,19 @@
+{
+  "name": "auto-boq",
+  "version": "1.0.0",
+  "description": "Auto BOQ form filler (Node + Puppeteer) - ready for Render deploy",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5",
+    "xlsx": "^0.18.5",
+    "puppeteer": "^20.8.0",
+    "csv-writer": "^1.6.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3"
+  }
+}

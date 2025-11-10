@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>auto-boq</title>
+  <style>body{font-family:Arial;padding:20px}label{display:block;margin-top:10px}pre{background:#f2f2f2;padding:10px;}</style>
+</head>
+<body>
+  <h2>auto-boq — Auto BOQ Form Filler</h2>
+  <p>Untuk testing cepat, ada sample form di <a href="/sample_target/index.html" target="_blank">/sample_target/index.html</a></p>
+
+  <h3>Upload File (Excel)</h3>
+  <input id="file" type="file" />
+  <button id="upload">Upload</button>
+  <pre id="preview"></pre>
+
+  <h3>Config</h3>
+  <label>URL Target <input id="url" placeholder="https://domain.com/form" style="width:60%"/></label>
+  <label>Submit Selector <input id="submitSelector" placeholder="button[type=submit]" style="width:60%"/></label>
+  <label>Headless Mode <select id="headless"><option value="true">true</option><option value="false">false</option></select></label>
+  <label>Mapping (JSON) <textarea id="mapping" rows="6" style="width:60%;">[{"col":"Cluster Code","selector":"input[name=cluster_code]","type":"text"},{"col":"Vendor Name","selector":"input[name=assigned_vendor_name]","type":"text"}]</textarea></label>
+  <button id="start">Start Automation</button>
+  <div id="status"></div>
+
+  <script>
+    let uploadId = null;
+    document.getElementById('upload').onclick = async () => {
+      const f = document.getElementById('file').files[0];
+      if (!f) return alert('Pilih file Excel dulu');
+      const fd = new FormData(); fd.append('file', f);
+      const r = await fetch('/upload', { method: 'POST', body: fd });
+      const j = await r.json();
+      if (j.ok) {
+        uploadId = j.id;
+        document.getElementById('preview').textContent = JSON.stringify(j.preview, null, 2);
+      } else alert('Upload gagal: ' + j.error);
+    }
+
+    document.getElementById('start').onclick = async () => {
+      if (!uploadId) return alert('Upload dulu file-nya');
+      let mapping = [];
+      try { mapping = JSON.parse(document.getElementById('mapping').value); } catch(e){ return alert('Mapping JSON invalid') }
+      const config = {
+        url: document.getElementById('url').value,
+        submitSelector: document.getElementById('submitSelector').value,
+        headless: document.getElementById('headless').value === 'true',
+        mapping
+      };
+      document.getElementById('status').innerText = 'Running...';
+      const r = await fetch('/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: uploadId, config })
+      });
+      const j = await r.json();
+      if (j.ok) {
+        document.getElementById('status').innerHTML = `✅ Selesai! <a href="${j.download}">Download hasil</a>`;
+      } else {
+        document.getElementById('status').innerText = '❌ Error: ' + j.error;
+      }
+    }
+  </script>
+</body>
+</html>

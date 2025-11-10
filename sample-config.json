@@ -1,0 +1,27 @@
+{
+  "url": "http://localhost:10000/sample_target/index.html",
+  "submitSelector": "button[type=submit]",
+  "headless": false,
+  "mapping": [
+    {
+      "col": "Cluster Code",
+      "selector": "input[name=cluster_code]",
+      "type": "text"
+    },
+    {
+      "col": "Vendor Name",
+      "selector": "input[name=assigned_vendor_name]",
+      "type": "text"
+    },
+    {
+      "col": "Cluster Area",
+      "selector": "input[name=cluster_area]",
+      "type": "text"
+    },
+    {
+      "col": "Work Order Number",
+      "selector": "input[name=work_order_number]",
+      "type": "text"
+    }
+  ]
+}
